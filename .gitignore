@@ -1,0 +1,11 @@
+runtime/
+__pycache__/
+*.py[cod]
+*.sqlite3*
+*.ini
+*.exe
+*.zip
+.env*
+.venv/
+settings.json
+dist/

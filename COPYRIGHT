@@ -1,0 +1,16 @@
+ThunderBird Media Manager
+Copyright (c) 2026 Alexander "ThunderBird" (I22rusIVOLK)
+
+SPDX-License-Identifier: GPL-3.0-only
+
+This program is free software. You can redistribute it and/or modify
+it under the terms of the GNU General Public License version 3 as
+published by the Free Software Foundation.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY, without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See LICENSE
+for the full terms or visit https://www.gnu.org/licenses/gpl-3.0.html.
+
+Prior MIT notices are preserved in docs/Legacy-MIT.txt.
+Third-party components retain their own licenses. See docs/Notices.md.
