@@ -1,0 +1,45 @@
+name: Publish verified Windows archive
+on:
+  push:
+    branches: [stage-windows-1.0.4]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify package and publish v1.0.4
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file=ThunderBird-1.0.4-win64.zip
+          cat package-parts/tbpart?? > "$file"
+          echo "120cfcd91d65f102fe325fa2ea34a9a29a1a2518ea8cf9bd75f1b801291e64f7  $file" > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          unzip -tq "$file"
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          ## Русский
+
+          ThunderBird помогает навести порядок в домашней медиатеке Jellyfin. Выберите папку с видео, проверьте распределение по разделам и создайте жёсткие ссылки. Исходные файлы останутся на месте.
+
+          **Windows 10/11 x64** · Скачайте **ThunderBird-1.0.4-win64.zip** из раздела Assets, распакуйте архив целиком в новую папку и запустите **ThunderBird.exe**. Для жёстких ссылок обе папки должны находиться на одном томе NTFS.
+
+          В простом режиме кнопка «← Назад» возвращает на главный экран. Последний план можно открыть снова без повторного сканирования.
+
+          [Руководство](https://github.com/I22rusIVOLK/ThunderBird-Media-Manager/blob/v1.0.4/docs/Guide.md) · [Вопросы и предложения](https://github.com/I22rusIVOLK/ThunderBird-Media-Manager/discussions)
+
+          ## English
+
+          Organize your Jellyfin library with hard links. Select your video folder, review the plan and create links while keeping the originals in place.
+
+          **Windows 10/11 x64** · Download **ThunderBird-1.0.4-win64.zip** under Assets, extract the entire archive into a new folder and run **ThunderBird.exe**. Both folders must be on the same NTFS volume. The interface is currently in Russian.
+
+          In Simple mode, the Back button returns to the welcome screen. Reopen your last plan without rescanning.
+
+          [English README](https://github.com/I22rusIVOLK/ThunderBird-Media-Manager/blob/v1.0.4/README.en.md) · [Questions and ideas](https://github.com/I22rusIVOLK/ThunderBird-Media-Manager/discussions)
+          NOTES
+          gh release create v1.0.4 "$file" SHA256SUMS.txt --target f93447d5461c4b1336d73d83e6dcb9a5528ec980 --title 'ThunderBird Media Manager 1.0.4 for Jellyfin' --notes-file "$RUNNER_TEMP/notes.md" --latest
